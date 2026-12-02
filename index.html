@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İKOSER — Ürün Panosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: kendinden emin bir iş aracı — markanın lacivert ve altın renkleriyle
+IDEA: ürün panosu — her ürün bir dosya kartı, kontrol halkası ve kaynak etiketleriyle
+PICTURE: İKO◆SER yazı logosu ve iki iç içe elmas (iki ortak); büyük marka paneli, altında parlayan kartlar
+COLOUR and TYPE: koyu lacivert #0B1730 zemin, #132544 yüzey, yeşil #2FD08A ana vurgu, altın #D9A84E; Unbounded (marka) + Manrope
+LAYOUT: üst bar, istatistik şeridi, araç çubuğu, kart ızgarası; sağdan açılan düzenleme paneli
+*/
+:root{color-scheme:dark;--bg:#0B1730;--bg2:#0F1D3A;--s1:#132544;--s2:#1A3054;--line:#243B63;--line2:#31507E;--ink:#F3F6FB;--soft:#BFCBE0;--dim:#8FA0BE;--coral:#2FD08A;--coral2:#4ADE9C;--mint:#2FD08A;--mintbg:rgba(47,208,138,.14);--amber:#E8B85C;--amberbg:rgba(232,184,92,.14);--gold:#D9A84E;--red:#FF7A6E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(217,168,78,.10),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(47,208,138,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(11,23,48,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:84px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.wm{font-family:Unbounded,Manrope,sans-serif;font-weight:800;display:inline-flex;align-items:center;gap:.18em;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.wm .a{color:#F3F6FB}
+.wm .b{background:linear-gradient(100deg,#F3CD7A,#D9A84E 55%,#B9862F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm .mk{width:.78em;height:.78em;flex:none;filter:drop-shadow(0 0 10px rgba(47,208,138,.35))}
+.top .wm{font-size:24px}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand .tl{border-left:1px solid var(--line2);padding-left:12px}
+.brand .tl span{display:block;font-size:13px;color:var(--soft);font-weight:700;letter-spacing:.02em}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--mint);color:#06210F}
+.btn-main:hover{background:var(--coral2)}
+.btn-ghost{background:var(--s1);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--soft)}
+.btn-danger{background:transparent;border-color:rgba(255,122,110,.6);color:var(--red)}
+.top .btn-main{margin-left:auto}
+
+/* hero */
+.hero{margin:28px 0 22px;border-radius:28px;border:1px solid var(--line);background:
+  radial-gradient(600px 260px at 12% 0%,rgba(47,208,138,.16),transparent 70%),
+  radial-gradient(600px 300px at 100% 100%,rgba(217,168,78,.16),transparent 70%),
+  linear-gradient(160deg,#132A4E,#0D1B37);position:relative;overflow:hidden;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(191,203,224,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(191,203,224,.06) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,#000,transparent 75%);pointer-events:none}
+.hero>*{position:relative}
+.hero .wm{font-size:clamp(44px,7vw,84px)}
+.hero .sub{display:flex;align-items:center;gap:12px;margin:18px 0 10px}
+.hero .sub b{font-size:clamp(20px,2.2vw,26px);font-weight:800}
+.hero .sub i{height:2px;width:44px;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:2px}
+.hero p{margin:0;color:var(--soft);max-width:520px}
+.hero .stats{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.stat{background:rgba(11,23,48,.55);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}
+.stat b{display:block;font-size:36px;font-weight:800;line-height:1.1}
+.stat span{font-size:15px;color:var(--soft);font-weight:600}
+.stat i{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.stat i svg{width:16px;height:16px}
+.bar{height:6px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar>div{height:100%;background:var(--mint);border-radius:99px;transition:width .4s}
+
+/* tools */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);padding:0 14px 0 42px;font-size:16px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--dim)}
+.seg{display:flex;background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--soft);font-weight:700;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+select.sort{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);padding:0 12px;font-size:15px}
+.note{padding:12px 16px;border-radius:12px;background:var(--amberbg);color:var(--amber);font-weight:600;margin-bottom:16px;border:1px solid rgba(245,194,107,.25)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-bottom:60px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;transition:transform .18s,border-color .18s,box-shadow .18s;animation:in .35s ease-out both}
+.card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#1A3054,#0F1D3A);position:relative;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:14px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(11,23,48,.85));pointer-events:none}
+.ring{position:absolute;top:12px;right:12px;z-index:1;width:52px;height:52px;border-radius:50%;background:rgba(11,23,48,.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.ring svg{position:absolute;inset:0}
+.ring b{font-size:14px;font-weight:800}
+.del{position:absolute;top:12px;left:12px;z-index:2;min-height:36px;min-width:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,122,110,.5);background:rgba(11,23,48,.85);backdrop-filter:blur(6px);color:var(--red);font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;opacity:0;transition:opacity .15s,background .15s}
+.del svg{width:16px;height:16px}
+.card:hover .del,.card:focus-within .del,.del.arm{opacity:1}
+.del.arm{background:var(--red);color:#2A0603;border-color:var(--red)}
+@media(hover:none){.del{opacity:1}}
+.stage{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px}
+.st-new{background:rgba(191,203,224,.2);color:var(--ink)}
+.st-mid{background:var(--amberbg);color:var(--amber)}
+.st-ok{background:var(--mintbg);color:var(--mint)}
+.cbody{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.cbody h3{font-size:19px;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 9px 4px 4px;border-radius:8px;background:var(--s2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tag:hover{border-color:var(--line2)}
+.ico{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#0B1730;flex:none}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line2)}
+.prices small{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.prices b{font-size:18px;white-space:nowrap}
+.prices .sell b{color:var(--mint)}
+.supl{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.supl i{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.supl.on i{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.empty{grid-column:1/-1;text-align:center;padding:64px 20px;border:1px dashed var(--line2);border-radius:20px;color:var(--soft);background:rgba(19,34,30,.4)}
+.empty h2{font-size:24px;color:var(--ink);margin-bottom:8px}
+.empty .btn{margin-top:18px}
+
+/* drawer */
+.ov{position:fixed;inset:0;z-index:30;background:rgba(3,8,20,.65);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:31;width:min(620px,100%);background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease-out}
+.drawer.on{transform:none}
+.dhead{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:20px}
+.dhead small{display:block;color:var(--dim);font-size:12px;font-weight:600}
+.x{margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);font-size:22px;cursor:pointer;line-height:1}
+.dbody{flex:1;overflow-y:auto;padding:20px 22px;display:grid;gap:18px;align-content:start}
+.sec{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.sec h3{font-size:15px;display:flex;align-items:center;gap:10px}
+.sec h3 .n{width:24px;height:24px;border-radius:7px;background:var(--s2);border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold)}
+.sec h3 .r{margin-left:auto;font-size:12px;color:var(--soft);font-weight:700}
+label.f{display:grid;gap:6px;font-weight:700;font-size:13px;color:var(--soft)}
+input[type=text],input[type=url],input[type=number],select.in{min-height:46px;border:1px solid var(--line2);border-radius:11px;background:var(--bg2);padding:0 12px;font-size:16px;width:100%;color:var(--ink)}
+input::placeholder{color:var(--dim)}
+.img{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.drop{width:132px;height:132px;border-radius:16px;border:1px dashed var(--line2);background:var(--bg2);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--dim);font-size:12px;padding:8px;cursor:pointer;position:relative}
+.drop.over{border-color:var(--coral);background:rgba(47,208,138,.08)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img .side{display:grid;gap:8px}
+.img .side span{font-size:12px;color:var(--dim)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--line2);cursor:pointer;background:var(--bg2);transition:border-color .15s,background .15s}
+.chk input{appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);flex:none;margin:1px 0 0;display:grid;place-content:center;cursor:pointer}
+.chk input::before{content:"";width:11px;height:6px;border-left:2.5px solid #06210F;border-bottom:2.5px solid #06210F;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.chk input:checked{background:var(--mint);border-color:var(--mint)}
+.chk input:checked::before{opacity:1}
+.chk b{display:block;font-size:15px}
+.chk em{font-style:normal;font-size:13px;color:var(--soft)}
+.chk:has(input:checked){border-color:rgba(47,208,138,.6);background:var(--mintbg)}
+.lgroup{display:grid;gap:8px}
+.lgroup>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lgroup .t{font-weight:700;font-size:13px}
+.lgroup .h{font-size:12px;color:var(--dim)}
+.lrow{display:flex;gap:8px;align-items:center}
+.lrow .ico{width:30px;height:30px;border-radius:9px;font-size:10px}
+.lrow input{flex:1}
+.lrow .rm,.lrow .go{width:40px;height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--soft);font-size:18px}
+.lrow .rm:hover{color:var(--red);border-color:var(--red)}
+.add{justify-self:start;min-height:38px;padding:0 12px;border-radius:10px;border:1px dashed var(--line2);background:transparent;color:var(--coral);font-weight:700;font-size:13px;cursor:pointer}
+.add:hover{border-color:var(--coral)}
+.pgrid{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:10px}
+.diff{font-size:13px;color:var(--soft)}
+.diff b{color:var(--mint)}
+.dfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 22px;border-top:1px solid var(--line);background:var(--bg2)}
+.dfoot .sp{flex:1}
+.err{color:var(--red);font-weight:700;font-size:13px}
+.login{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:
+  radial-gradient(700px 360px at 20% 10%,rgba(47,208,138,.18),transparent 70%),
+  radial-gradient(700px 360px at 90% 90%,rgba(217,168,78,.18),transparent 70%),var(--bg)}
+.login[hidden]{display:none}
+.lbox{width:min(420px,100%);background:linear-gradient(160deg,#132A4E,#0D1B37);border:1px solid var(--line2);border-radius:26px;padding:clamp(24px,5vw,40px);display:grid;gap:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.lbox .wm{font-size:clamp(38px,10vw,52px);justify-self:center}
+.lbox .lt{text-align:center;margin-top:-6px}
+.lbox .lt b{display:block;font-size:18px}
+.lbox .lt span{font-size:14px;color:var(--soft)}
+.lbox .btn{width:100%;min-height:50px;font-size:16px}
+.lbox input{min-height:50px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:0 14px;font-size:16px;width:100%;color:var(--ink)}
+.who{display:flex;align-items:center;gap:8px;margin-left:auto}
+.who span{font-size:13px;color:var(--soft);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who .btn{min-height:40px;padding:0 12px;font-size:14px}
+.top .who+.btn-main{margin-left:0}
+@media(max-width:600px){.who span{display:none}}
+footer{color:var(--dim);font-size:13px;padding:0 0 32px;text-align:center}
+
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.checks,.pgrid{grid-template-columns:minmax(0,1fr)}.top .btn-main{padding:0 14px}.brand .tl{display:none}.top .wm{font-size:20px}.hero{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BEBAA"/><stop offset="1" stop-color="#1FA56C"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3CD7A"/><stop offset="1" stop-color="#B9862F"/></linearGradient></defs></svg><div class="brand"><span class="wm" aria-label="İKOSER"><span class="a">İKO</span><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 4 24 20 14 36 4 20Z" fill="url(#gA)"/><path d="M26 4 36 20 26 36 16 20Z" fill="url(#gB)" opacity=".92"/><path d="M20 10.4 24 20 20 29.6 16 20Z" fill="#0B1730" opacity=".55"/></svg><span class="b">SER</span></span><div class="tl"><b>Ürün Panosu</b><span>MM BROTHERS LTD</span></div></div>
+  <div class="who" id="who" hidden><span id="whoMail"></span><button class="btn btn-ghost" type="button" id="logout">Çıkış</button></div>
+  <button class="btn btn-main" id="addBtn" type="button">+ Yeni ürün</button>
+</div></div>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="wm" aria-label="İKOSER"><span class="a">İKO</span><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 4 24 20 14 36 4 20Z" fill="url(#gA)"/><path d="M26 4 36 20 26 36 16 20Z" fill="url(#gB)" opacity=".92"/><path d="M20 10.4 24 20 20 29.6 16 20Z" fill="#0B1730" opacity=".55"/></svg><span class="b">SER</span></h1>
+      <div class="sub"><i></i><b>Ürün Panosu</b></div>
+      <p>Instagram ve TikTok’ta bulduğunuz ürünleri buraya kaydedin, kontrol edin, tedarikçisini ve fiyatını tutun.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><i style="background:rgba(191,203,224,.14);color:var(--soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7"/></svg></i><b id="sAll">0</b><span>Toplam ürün</span></div>
+      <div class="stat"><i style="background:var(--mintbg);color:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg></i><b id="sFull">0</b><span>Kontrolü tamam</span><div class="bar"><div id="sFullBar" style="width:0"></div></div></div>
+      <div class="stat"><i style="background:var(--amberbg);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h13v9H3zM16 11h3l2 3v3h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg></i><b id="sSup">0</b><span>Tedarikçi bulundu</span></div>
+      <div class="stat"><i style="background:rgba(217,168,78,.16);color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></i><b id="sCn">0</b><span>Çin linki var</span></div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Ürün veya tedarikçi ara…" aria-label="Ara"></div>
+    <div class="seg" id="filters" role="group" aria-label="Filtre">
+      <button type="button" data-f="all" aria-pressed="true">Tümü</button>
+      <button type="button" data-f="open" aria-pressed="false">Kontrol ediliyor</button>
+      <button type="button" data-f="full" aria-pressed="false">Kontrolü tamam</button>
+      <button type="button" data-f="sup" aria-pressed="false">Tedarikçi var</button>
+    </div>
+    <select class="sort" id="sort" aria-label="Sırala">
+      <option value="new">En yeni</option>
+      <option value="score">Kontrol puanı</option>
+      <option value="name">İsme göre</option>
+    </select>
+  </div>
+  <div id="msg"></div>
+  <div class="grid" id="grid"><div class="empty"><h2>Yükleniyor…</h2><p>Ürünler veritabanından getiriliyor.</p></div></div>
+</main>
+<footer>İKOSER · Ürün Panosu · MM BROTHERS LTD</footer>
+
+<div class="login" id="login">
+  <form class="lbox" id="lform" novalidate>
+    <span class="wm" aria-label="İKOSER"><span class="a">İKO</span><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 4 24 20 14 36 4 20Z" fill="url(#gA)"/><path d="M26 4 36 20 26 36 16 20Z" fill="url(#gB)" opacity=".92"/><path d="M20 10.4 24 20 20 29.6 16 20Z" fill="#0B1730" opacity=".55"/></svg><span class="b">SER</span></span>
+    <div class="lt"><b>Ürün Panosu</b><span>Devam etmek için giriş yapın</span></div>
+    <label class="f">E-posta<input type="email" id="lMail" autocomplete="username" required></label>
+    <label class="f">Şifre<input type="password" id="lPass" autocomplete="current-password" required></label>
+    <span class="err" id="lErr" role="alert"></span>
+    <button class="btn btn-main" type="submit" id="lBtn">Giriş yap</button>
+  </form>
+</div>
+<div class="ov" id="ov"></div>
+<form class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" novalidate>
+  <div class="dhead"><div><small id="dSub">Yeni kayıt</small><h2 id="dTitle">Yeni ürün</h2></div><button class="x" type="button" id="closeX" aria-label="Kapat">×</button></div>
+  <div class="dbody">
+    <div class="sec">
+      <h3><span class="n">1</span>Ürün</h3>
+      <div class="img">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="Görsel yükle">Görseli sürükleyin veya tıklayın</div>
+        <div class="side">
+          <button class="btn btn-ghost" type="button" id="pick">Görsel seç</button>
+          <button class="btn btn-ghost" type="button" id="unpick" hidden>Görseli kaldır</button>
+          <span id="fileNote">JPG veya PNG, en fazla 20 MB</span>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <label class="f">Ürün adı<input type="text" id="fName" maxlength="120" placeholder="Örn: Işıltılı kış pijaması"></label>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">2</span>Kontrol listesi <span class="r" id="chkCount">0/4</span></h3>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="c1"><span><b>Profil incelendi</b><em>Hesap ne satıyor, ne kadar aktif</em></span></label>
+        <label class="chk"><input type="checkbox" id="c2"><span><b>Yorumlarda ilgi var</b><em>“Nereden alırım” diye soranlar var</em></span></label>
+        <label class="chk"><input type="checkbox" id="c3"><span><b>Paylaşım güncel</b><em>Hâlâ trendde, eski değil</em></span></label>
+        <label class="chk"><input type="checkbox" id="c4"><span><b>Türkiye’de satış kontrolü</b><em>Satılıp satılmadığı araştırıldı</em></span></label>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">3</span>Linkler</h3>
+      <div class="lgroup" data-g="social"><div><span class="t">Instagram / TikTok profilleri</span><span class="h">Ürünü bulduğunuz hesaplar</span></div><div class="rows"></div><button class="add" type="button">+ Link ekle</button></div>
+      <div class="lgroup" data-g="china"><div><span class="t">AliExpress / Temu</span><span class="h">Ürün Çin’de var mı</span></div><div class="rows"></div><button class="add" type="button">+ Link ekle</button></div>
+      <div class="lgroup" data-g="ref"><div><span class="t">Referans mağaza / site</span><span class="h">Rakip veya örnek siteler</span></div><div class="rows"></div><button class="add" type="button">+ Link ekle</button></div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">4</span>Tedarikçi ve fiyat</h3>
+      <label class="f">Tedarikçi adı<input type="text" id="fSup" maxlength="120" placeholder="Bulunmadıysa boş bırakın"></label>
+      <div class="pgrid">
+        <label class="f">Alış fiyatı<input type="number" id="fBuy" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+        <label class="f">Para birimi<select class="in" id="fCur"><option>USD</option><option>TRY</option><option>EUR</option><option>GBP</option></select></label>
+        <label class="f">Satış fiyatı (TL)<input type="number" id="fSell" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+      </div>
+      <div class="diff" id="diff"></div>
+    </div>
+  </div>
+  <div class="dfoot">
+    <button class="btn btn-danger" type="button" id="delBtn" hidden>Sil</button>
+    <span class="err" id="fErr" role="alert"></span>
+    <span class="sp"></span>
+    <button class="btn btn-ghost" type="button" id="cancel">Vazgeç</button>
+    <button class="btn btn-main" type="submit" id="save">Kaydet</button>
+  </div>
+</form>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, getDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBPZ93HdqJejXY_dnVUxCgiKLE9wOAgJ1s",
+  authDomain: "ikoser-panel.firebaseapp.com",
+  projectId: "ikoser-panel",
+  storageBucket: "ikoser-panel.firebasestorage.app",
+  messagingSenderId: "319465748307",
+  appId: "1:319465748307:web:7c075edf128c96752713a6"
+});
+const auth = getAuth(app);
+const fdb = getFirestore(app);
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const CHK = ['profil','yorum','tarix','olke'];
+  const GROUPS = ['social','china','ref'];
+  const PH = { social: 'https://www.instagram.com/…', china: 'https://www.aliexpress.com/item/…', ref: 'https://…' };
+  let db = null, col = null, imgCache = {}, imgWait = {}, unsub = null, items = [], filter = 'all', editing = null, img = null, delArm = false, canWrite = true, loaded = false, assets = true;
+
+  const PLAT = [
+    ['instagram', 'Instagram', 'IG', 'linear-gradient(135deg,#F9CE34,#EE2A7B,#6228D7)'],
+    ['tiktok', 'TikTok', 'TT', '#F3F6FB'],
+    ['aliexpress', 'AliExpress', 'AE', '#FF6B5E'],
+    ['temu', 'Temu', 'TM', '#F59E0B'],
+    ['1688', '1688', '16', '#FF9A3C'],
+    ['alibaba', 'Alibaba', 'AB', '#FF9A3C'],
+    ['cjdropshipping', 'CJ', 'CJ', '#2FD08A'],
+    ['trendyol', 'Trendyol', 'TY', '#F27A1A'],
+    ['hepsiburada', 'Hepsiburada', 'HB', '#FF6000'],
+    ['amazon', 'Amazon', 'AZ', '#F5C26B'],
+    ['facebook', 'Facebook', 'FB', '#6FA0FF'],
+    ['youtube', 'YouTube', 'YT', '#FF5A5A']
+  ];
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const plat = u => {
+    const h = host(u);
+    const p = PLAT.find(x => h.includes(x[0]));
+    if (p) return { name: p[1], ab: p[2], bg: p[3] };
+    return { name: h ? (h.length > 20 ? h.slice(0, 18) + '…' : h) : 'Link', ab: h ? h[0].toUpperCase() : '↗', bg: '#BFCBE0' };
+  };
+  const icoHTML = (p, cls = '') => `<span class="ico ${cls}" style="background:${p.bg}">${esc(p.ab)}</span>`;
+  const norm = s => { s = (s || '').trim(); if (!s) return ''; if (!/^https?:\/\//i.test(s)) s = 'https://' + s; return s.replace(/^http:\/\//i, 'https://'); };
+  const safe = u => /^https:\/\/[^\s"<>]+$/i.test(u);
+  const score = p => CHK.filter(k => p.chk && p.chk[k]).length;
+  const imgUrl = id => {
+    if (typeof id !== 'string' || !/^[A-Za-z0-9_-]+$/.test(id)) return '';
+    if (imgCache[id]) return imgCache[id];
+    if (!imgWait[id]) {
+      imgWait[id] = true;
+      getDoc(doc(fdb, 'images', id)).then(d => {
+        const v = d.exists() ? d.data().data : '';
+        if (typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)) { imgCache[id] = v; render(); if ($('drawer').classList.contains('on')) showImg(); }
+      }).catch(() => {});
+    }
+    return '';
+  };
+  const fmt = (n, cur) => {
+    if (n === null || n === undefined || n === '' || isNaN(n)) return '—';
+    try { return Number(n).toLocaleString('tr-TR', { style: 'currency', currency: cur || 'TRY', maximumFractionDigits: 2 }); }
+    catch { return Number(n).toFixed(2) + ' ' + cur; }
+  };
+  const trashSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+  const note = t => { $('msg').innerHTML = t ? `<div class="note">${esc(t)}</div>` : ''; };
+
+  function ring(s) {
+    const r = 22, c = 2 * Math.PI * r, seg = c / 4, gap = 3;
+    let out = '';
+    for (let i = 0; i < 4; i++) {
+      const col = i < s ? (s === 4 ? '#2FD08A' : '#E8B85C') : '#31507E';
+      out += `<circle cx="26" cy="26" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${seg - gap} ${c - seg + gap}" stroke-dashoffset="${-i * seg}" transform="rotate(-90 26 26)"/>`;
+    }
+    return `<div class="ring"><svg viewBox="0 0 52 52" aria-hidden="true">${out}</svg><b>${s}/4</b></div>`;
+  }
+  const stage = (p) => {
+    const s = score(p), sup = p.sup && p.sup.name;
+    if (s === 4 && sup) return ['st-ok', 'Hazır'];
+    if (s === 4) return ['st-ok', 'Kontrol tamam'];
+    if (s > 0) return ['st-mid', 'Kontrol ediliyor'];
+    return ['st-new', 'Yeni bulundu'];
+  };
+
+  function render() {
+    const q = $('q').value.trim().toLocaleLowerCase('tr');
+    const full = items.filter(p => score(p) === 4).length;
+    $('sAll').textContent = items.length;
+    $('sFull').textContent = full;
+    $('sFullBar').style.width = items.length ? (full / items.length * 100) + '%' : '0';
+    $('sSup').textContent = items.filter(p => p.sup && p.sup.name).length;
+    $('sCn').textContent = items.filter(p => p.china && p.china.length).length;
+    if (!loaded) return;
+    let list = items.filter(p => {
+      if (filter === 'open' && score(p) === 4) return false;
+      if (filter === 'full' && score(p) !== 4) return false;
+      if (filter === 'sup' && !(p.sup && p.sup.name)) return false;
+      if (q) return ((p.name || '') + ' ' + (p.sup?.name || '')).toLocaleLowerCase('tr').includes(q);
+      return true;
+    });
+    const so = $('sort').value;
+    if (so === 'score') list.sort((a, b) => score(b) - score(a));
+    if (so === 'name') list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'tr'));
+    if (!items.length) {
+      $('grid').innerHTML = `<div class="empty"><h2>Pano boş</h2><p>Instagram veya TikTok’ta bulduğunuz ilk ürünü ekleyerek başlayın.</p><button class="btn btn-main" type="button" data-act="add">+ İlk ürünü ekle</button></div>`;
+      return;
+    }
+    if (!list.length) { $('grid').innerHTML = `<div class="empty"><h2>Sonuç yok</h2><p>Aramayı veya filtreyi değiştirin.</p></div>`; return; }
+    $('grid').innerHTML = list.map((p, i) => {
+      const s = score(p), u = imgUrl(p.img), [sc, st] = stage(p);
+      const links = [...(p.social || []), ...(p.china || []), ...(p.ref || [])].filter(safe);
+      const shown = links.slice(0, 5), more = links.length - shown.length;
+      const hasSup = p.sup && p.sup.name;
+      return `<div class="card" role="button" tabindex="0" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i, 12) * 30}ms">
+        <div class="thumb">${u ? `<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy">` : 'Görsel yok'}${canWrite ? `<button type="button" class="del" data-del="${esc(p.id)}" aria-label="Ürünü sil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>` : ''}${ring(s)}<span class="stage ${sc}">${st}</span></div>
+        <div class="cbody">
+          <h3>${esc(p.name || 'İsimsiz ürün')}</h3>
+          ${links.length ? `<div class="tags">${shown.map(l => { const pl = plat(l); return `<a class="tag" href="${esc(l)}" target="_blank" rel="noopener" data-stop>${icoHTML(pl)}${esc(pl.name)}</a>`; }).join('')}${more > 0 ? `<span class="tag" style="padding-left:9px">+${more}</span>` : ''}</div>` : ''}
+          <div class="supl ${hasSup ? 'on' : ''}"><i></i>${hasSup ? 'Tedarikçi: ' + esc(p.sup.name) : 'Tedarikçi henüz yok'}</div>
+          <div class="prices"><div><small>Alış</small><b>${esc(fmt(p.sup?.buy, p.sup?.cur || 'USD'))}</b></div><div class="sell"><small>Satış</small><b>${esc(fmt(p.sup?.sell, 'TRY'))}</b></div></div>
+        </div></div>`;
+    }).join('');
+  }
+
+  /* link rows */
+  function addRow(g, val = '') {
+    const rows = document.querySelector(`.lgroup[data-g="${g}"] .rows`);
+    if (rows.children.length >= 15) return;
+    const d = document.createElement('div');
+    d.className = 'lrow';
+    d.innerHTML = `<span class="ico"></span><input type="url" inputmode="url" placeholder="${PH[g]}" aria-label="Link"><a class="go" target="_blank" rel="noopener" aria-label="Linki aç" hidden>↗</a><button class="rm" type="button" aria-label="Linki sil">×</button>`;
+    const inp = d.querySelector('input');
+    inp.value = val;
+    const upd = () => {
+      const v = norm(inp.value), p = plat(v), ic = d.querySelector('.ico'), go = d.querySelector('.go');
+      ic.style.background = v ? p.bg : 'var(--s2)';
+      ic.textContent = v ? p.ab : '+';
+      ic.title = v ? p.name : '';
+      if (v && safe(v)) { go.href = v; go.hidden = false; } else go.hidden = true;
+    };
+    inp.addEventListener('input', upd);
+    d.querySelector('.rm').addEventListener('click', () => { d.remove(); if (!rows.children.length) addRow(g); });
+    rows.appendChild(d);
+    upd();
+    return inp;
+  }
+  const readRows = g => [...document.querySelectorAll(`.lgroup[data-g="${g}"] .rows input`)].map(i => norm(i.value)).filter(safe);
+  document.querySelectorAll('.lgroup .add').forEach(b => b.addEventListener('click', () => {
+    const inp = addRow(b.closest('.lgroup').dataset.g); if (inp) inp.focus();
+  }));
+
+  /* drawer */
+  function showImg() {
+    const u = img ? imgUrl(img) : '';
+    $('drop').innerHTML = u ? `<img src="${esc(u)}" alt="Ürün görseli">` : 'Görseli sürükleyin veya tıklayın';
+    $('unpick').hidden = !u;
+  }
+  function chkCount() { $('chkCount').textContent = CHK.filter((k, i) => $('c' + (i + 1)).checked).length + '/4'; }
+  function diff() {
+    const b = parseFloat($('fBuy').value), s = parseFloat($('fSell').value), c = $('fCur').value;
+    if (c === 'TRY' && !isNaN(b) && !isNaN(s) && b > 0) {
+      const d = s - b;
+      $('diff').innerHTML = `Alış–satış farkı: <b>${esc(fmt(d, 'TRY'))}</b> (${Math.round(d / s * 100)}%) · kargo ve reklam hariç`;
+    } else $('diff').textContent = '';
+  }
+  function open(p) {
+    editing = p || null; img = p?.img || null; delArm = false;
+    $('dTitle').textContent = p ? (p.name || 'İsimsiz ürün') : 'Yeni ürün';
+    $('dSub').textContent = p ? 'Ürünü düzenle' : 'Yeni kayıt';
+    $('fName').value = p?.name || '';
+    CHK.forEach((k, i) => $('c' + (i + 1)).checked = !!(p?.chk && p.chk[k]));
+    GROUPS.forEach(g => {
+      document.querySelector(`.lgroup[data-g="${g}"] .rows`).innerHTML = '';
+      const arr = (p?.[g] || []);
+      (arr.length ? arr : ['']).forEach(v => addRow(g, v));
+    });
+    $('fSup').value = p?.sup?.name || '';
+    $('fBuy').value = p?.sup?.buy ?? '';
+    $('fCur').value = p?.sup?.cur || 'USD';
+    $('fSell').value = p?.sup?.sell ?? '';
+    $('delBtn').hidden = !p; $('delBtn').textContent = 'Sil';
+    $('fErr').textContent = '';
+    const canImg = !!assets;
+    $('pick').hidden = !canImg;
+    $('fileNote').textContent = canImg ? 'JPG veya PNG, en fazla 20 MB' : 'Görsel yüklemek için düzenleme izni gerekir';
+    showImg(); chkCount(); diff();
+    $('ov').classList.add('on'); $('drawer').classList.add('on');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => $('fName').focus(), 60);
+  }
+  function close() {
+    $('ov').classList.remove('on'); $('drawer').classList.remove('on');
+    document.body.style.overflow = ''; editing = null; img = null;
+  }
+  const tryAdd = () => {
+    if (!db) { note('Veritabanı henüz bağlanmadı. Biraz bekleyin.'); return; }
+    
+    open(null);
+  };
+  $('addBtn').addEventListener('click', tryAdd);
+  $('grid').addEventListener('click', e => {
+    const dl = e.target.closest('[data-del]');
+    if (dl) {
+      e.stopPropagation();
+      if (!dl.classList.contains('arm')) {
+        document.querySelectorAll('.del.arm').forEach(x => { x.classList.remove('arm'); x.innerHTML = trashSVG; });
+        dl.classList.add('arm'); dl.textContent = 'Sil?';
+        clearTimeout(dl._t); dl._t = setTimeout(() => { dl.classList.remove('arm'); dl.innerHTML = trashSVG; }, 3500);
+        return;
+      }
+      dl.disabled = true;
+      const pd = items.find(x => x.id === dl.dataset.del);
+      deleteDoc(doc(fdb, 'products', dl.dataset.del)).then(() => { if (pd && pd.img) deleteDoc(doc(fdb, 'images', pd.img)).catch(() => {}); }).catch(() => { dl.disabled = false; note('Silinemedi. Tekrar deneyin.'); });
+      return;
+    }
+    if (e.target.closest('[data-stop]')) return;
+    if (e.target.closest('[data-act=add]')) return tryAdd();
+    const c = e.target.closest('.card'); if (!c) return;
+    const p = items.find(x => x.id === c.dataset.id); if (p) open(p);
+  });
+  $('grid').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); e.target.click(); }
+  });
+  $('closeX').addEventListener('click', close);
+  $('cancel').addEventListener('click', close);
+  $('ov').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('drawer').classList.contains('on')) close(); });
+  ['c1', 'c2', 'c3', 'c4'].forEach(id => $(id).addEventListener('change', chkCount));
+  ['fBuy', 'fSell', 'fCur'].forEach(id => $(id).addEventListener('input', diff));
+
+  $('filters').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]'); if (!b) return;
+    filter = b.dataset.f;
+    [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+  $('q').addEventListener('input', render);
+  $('sort').addEventListener('change', render);
+
+  /* image */
+  async function shrink(f) {
+    const url = URL.createObjectURL(f);
+    try {
+      const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+      let max = 900, q = 0.8, out = '';
+      for (let t = 0; t < 6; t++) {
+        const sc = Math.min(1, max / Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        out = c.toDataURL('image/jpeg', q);
+        if (out.length < 600000) return out;
+        max = Math.round(max * 0.8); q = Math.max(0.5, q - 0.08);
+      }
+      return out;
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function upload(f) {
+    if (!f || !assets) return;
+    if (!f.type.startsWith('image/')) { $('fErr').textContent = 'Sadece görsel dosyası seçin.'; return; }
+    if (f.size > 20 * 1024 * 1024) { $('fErr').textContent = 'Görsel 20 MB’tan büyük.'; return; }
+    $('fileNote').textContent = 'Yükleniyor…'; $('save').disabled = true;
+    try {
+      const data = await shrink(f);
+      const r = await addDoc(collection(fdb, 'images'), { data, created: new Date().toISOString() });
+      imgCache[r.id] = data; img = r.id;
+      $('fileNote').textContent = 'Görsel yüklendi'; showImg();
+    }
+    catch { $('fileNote').textContent = 'Görsel yüklenemedi, tekrar deneyin'; }
+    finally { $('save').disabled = false; $('file').value = ''; }
+  }
+  $('pick').addEventListener('click', () => $('file').click());
+  $('drop').addEventListener('click', () => assets && $('file').click());
+  $('drop').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && assets) { e.preventDefault(); $('file').click(); } });
+  $('unpick').addEventListener('click', () => { img = null; showImg(); });
+  $('file').addEventListener('change', () => upload($('file').files[0]));
+  $('drop').addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
+  $('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
+  $('drop').addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files[0]); });
+
+  /* save / delete */
+  $('drawer').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('fName').value.trim();
+    if (!name) { $('fErr').textContent = 'Ürün adını yazın.'; $('fName').focus(); return; }
+    const num = v => v === '' ? null : Math.max(0, Number(v));
+    const now = new Date().toISOString();
+    const data = {
+      name, img: img || null,
+      chk: Object.fromEntries(CHK.map((k, i) => [k, $('c' + (i + 1)).checked])),
+      social: readRows('social'), china: readRows('china'), ref: readRows('ref'),
+      sup: { name: $('fSup').value.trim(), buy: num($('fBuy').value), cur: $('fCur').value, sell: num($('fSell').value) },
+      updated: now, created: editing?.created || now
+    };
+    $('save').disabled = true; $('fErr').textContent = '';
+    try {
+      const oldImg = editing?.img;
+      if (editing) await setDoc(doc(fdb, 'products', editing.id), data); else await addDoc(collection(fdb, 'products'), data);
+      if (oldImg && oldImg !== data.img) deleteDoc(doc(fdb, 'images', oldImg)).catch(() => {});
+      close();
+    }
+    catch (err) {
+      if (err && err.code === 'permission-denied') { $('fErr').textContent = 'Bu hesabın yazma izni yok.'; }
+      else if (err && err.code === 'resource-exhausted') $('fErr').textContent = 'Günlük ücretsiz limit doldu. Yarın tekrar deneyin.';
+      else $('fErr').textContent = 'Kaydedilemedi. Tekrar deneyin.';
+    } finally { $('save').disabled = false; }
+  });
+  $('delBtn').addEventListener('click', async () => {
+    if (!editing) return;
+    if (!delArm) { delArm = true; $('delBtn').textContent = 'Emin misiniz? Tekrar basın'; return; }
+    try { const im = editing.img; await deleteDoc(doc(fdb, 'products', editing.id)); if (im) deleteDoc(doc(fdb, 'images', im)).catch(() => {}); close(); }
+    catch { $('fErr').textContent = 'Silinemedi. Tekrar deneyin.'; }
+  });
+
+  /* auth */
+  const showApp = u => {
+    $('login').hidden = !!u;
+    $('who').hidden = !u;
+    $('whoMail').textContent = u ? (u.email || '') : '';
+  };
+  $('lform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = $('lMail').value.trim(), pw = $('lPass').value;
+    if (!m || !pw) { $('lErr').textContent = 'E-posta ve şifreyi yazın.'; return; }
+    $('lBtn').disabled = true; $('lErr').textContent = '';
+    try { await signInWithEmailAndPassword(auth, m, pw); $('lPass').value = ''; }
+    catch (err) {
+      const c = err && err.code || '';
+      $('lErr').textContent = c.includes('too-many') ? 'Çok fazla deneme. Biraz bekleyin.' : (c.includes('network') ? 'İnternet bağlantısını kontrol edin.' : 'E-posta veya şifre hatalı.');
+    } finally { $('lBtn').disabled = false; }
+  });
+  $('logout').addEventListener('click', () => signOut(auth));
+
+  onAuthStateChanged(auth, u => {
+    showApp(u);
+    if (unsub) { unsub(); unsub = null; }
+    if (!u) { items = []; loaded = false; db = null; $('grid').innerHTML = ''; close(); return; }
+    db = fdb; loaded = false;
+    $('grid').innerHTML = '<div class="empty"><h2>Yükleniyor…</h2><p>Ürünler getiriliyor.</p></div>';
+    const timer = setTimeout(() => note('Veritabanı yanıt vermiyor. İnternet bağlantınızı kontrol edin.'), 10000);
+    unsub = onSnapshot(query(collection(fdb, 'products'), orderBy('created', 'desc')), snap => {
+      clearTimeout(timer); note('');
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      loaded = true; render();
+    }, err => {
+      clearTimeout(timer); loaded = true; items = [];
+      note(err && err.code === 'permission-denied' ? 'Bu hesabın panoya erişim izni yok.' : 'Veritabanına bağlanılamadı. Sayfayı yenileyin.');
+      render();
+    });
+  });
+}
+</script>
+</body>
+</html>
