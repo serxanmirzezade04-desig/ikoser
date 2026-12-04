@@ -97,6 +97,14 @@ select.sort{min-height:46px;border-radius:12px;border:1px solid var(--line2);bac
 .stage{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px}
 .st-new{background:rgba(191,203,224,.2);color:var(--ink)}
 .st-mid{background:var(--amberbg);color:var(--amber)}
+.st-app{background:var(--mint);color:#06210F}
+.seg .cnt{display:inline-block;min-width:22px;padding:1px 7px;margin-left:4px;border-radius:99px;background:var(--line);font-size:12px;color:var(--ink)}
+.seg button[aria-pressed=true] .cnt{background:var(--mint);color:#06210F}
+.act{min-height:44px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;border:1px solid transparent;margin-top:2px}
+.act-ok{background:var(--mintbg);color:var(--mint);border-color:rgba(47,208,138,.45)}
+.act-ok:hover{background:var(--mint);color:#06210F}
+.act-back{background:transparent;color:var(--soft);border-color:var(--line2)}
+.act-back:hover{color:var(--ink);border-color:var(--soft)}
 .st-ok{background:var(--mintbg);color:var(--mint)}
 .cbody{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
 .cbody h3{font-size:19px;font-weight:800}
@@ -212,10 +220,9 @@ footer{color:var(--dim);font-size:13px;padding:0 0 32px;text-align:center}
   <div class="tools">
     <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Ürün veya tedarikçi ara…" aria-label="Ara"></div>
     <div class="seg" id="filters" role="group" aria-label="Filtre">
-      <button type="button" data-f="all" aria-pressed="true">Tümü</button>
-      <button type="button" data-f="open" aria-pressed="false">Kontrol ediliyor</button>
-      <button type="button" data-f="full" aria-pressed="false">Kontrolü tamam</button>
-      <button type="button" data-f="sup" aria-pressed="false">Tedarikçi var</button>
+      <button type="button" data-f="review" aria-pressed="true">İnceleniyor <span class="cnt" id="nRev">0</span></button>
+      <button type="button" data-f="approved" aria-pressed="false">Onaylandı <span class="cnt" id="nApp">0</span></button>
+      <button type="button" data-f="all" aria-pressed="false">Tümü <span class="cnt" id="nAll">0</span></button>
     </div>
     <select class="sort" id="sort" aria-label="Sırala">
       <option value="new">En yeni</option>
@@ -262,7 +269,7 @@ footer{color:var(--dim);font-size:13px;padding:0 0 32px;text-align:center}
         <label class="chk"><input type="checkbox" id="c1"><span><b>Profil incelendi</b><em>Hesap ne satıyor, ne kadar aktif</em></span></label>
         <label class="chk"><input type="checkbox" id="c2"><span><b>Yorumlarda ilgi var</b><em>“Nereden alırım” diye soranlar var</em></span></label>
         <label class="chk"><input type="checkbox" id="c3"><span><b>Paylaşım güncel</b><em>Hâlâ trendde, eski değil</em></span></label>
-        <label class="chk"><input type="checkbox" id="c4"><span><b>Türkiye’de satış kontrolü</b><em>Satılıp satılmadığı araştırıldı</em></span></label>
+        <label class="chk"><input type="checkbox" id="c4"><span><b>Yerel pazarda satış kontrolü</b><em>Hedef ülkede satılıp satılmadığı araştırıldı</em></span></label>
       </div>
     </div>
 
@@ -270,6 +277,7 @@ footer{color:var(--dim);font-size:13px;padding:0 0 32px;text-align:center}
       <h3><span class="n">3</span>Linkler</h3>
       <div class="lgroup" data-g="social"><div><span class="t">Instagram / TikTok profilleri</span><span class="h">Ürünü bulduğunuz hesaplar</span></div><div class="rows"></div><button class="add" type="button">+ Link ekle</button></div>
       <div class="lgroup" data-g="china"><div><span class="t">AliExpress / Temu</span><span class="h">Ürün Çin’de var mı</span></div><div class="rows"></div><button class="add" type="button">+ Link ekle</button></div>
+      <div class="lgroup" data-g="local"><div><span class="t">Yerel pazar linkleri</span><span class="h">Hedef ülkedeki satışlar · ör. ABD için Amazon, Türkiye için Trendyol</span></div><div class="rows"></div><button class="add" type="button">+ Link ekle</button></div>
       <div class="lgroup" data-g="ref"><div><span class="t">Referans mağaza / site</span><span class="h">Rakip veya örnek siteler</span></div><div class="rows"></div><button class="add" type="button">+ Link ekle</button></div>
     </div>
 
@@ -277,9 +285,9 @@ footer{color:var(--dim);font-size:13px;padding:0 0 32px;text-align:center}
       <h3><span class="n">4</span>Tedarikçi ve fiyat</h3>
       <label class="f">Tedarikçi adı<input type="text" id="fSup" maxlength="120" placeholder="Bulunmadıysa boş bırakın"></label>
       <div class="pgrid">
-        <label class="f">Alış fiyatı<input type="number" id="fBuy" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+        <label class="f"><span>Alış fiyatı <span id="buyCur">(USD)</span></span><input type="number" id="fBuy" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
         <label class="f">Para birimi<select class="in" id="fCur"><option>USD</option><option>TRY</option><option>EUR</option><option>GBP</option></select></label>
-        <label class="f">Satış fiyatı (TL)<input type="number" id="fSell" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+        <label class="f"><span>Satış fiyatı <span id="sellCur">(USD)</span></span><input type="number" id="fSell" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
       </div>
       <div class="diff" id="diff"></div>
     </div>
@@ -296,7 +304,7 @@ footer{color:var(--dim);font-size:13px;padding:0 0 32px;text-align:center}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, getDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, getDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyBPZ93HdqJejXY_dnVUxCgiKLE9wOAgJ1s",
   authDomain: "ikoser-panel.firebaseapp.com",
@@ -311,9 +319,9 @@ const fdb = getFirestore(app);
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const CHK = ['profil','yorum','tarix','olke'];
-  const GROUPS = ['social','china','ref'];
-  const PH = { social: 'https://www.instagram.com/…', china: 'https://www.aliexpress.com/item/…', ref: 'https://…' };
-  let db = null, col = null, imgCache = {}, imgWait = {}, unsub = null, items = [], filter = 'all', editing = null, img = null, delArm = false, canWrite = true, loaded = false, assets = true;
+  const GROUPS = ['social','china','local','ref'];
+  const PH = { social: 'https://www.instagram.com/…', china: 'https://www.aliexpress.com/item/…', local: 'https://www.amazon.com/dp/…', ref: 'https://…' };
+  let db = null, col = null, imgCache = {}, imgWait = {}, unsub = null, items = [], filter = 'review', editing = null, img = null, delArm = false, canWrite = true, loaded = false, assets = true;
 
   const PLAT = [
     ['instagram', 'Instagram', 'IG', 'linear-gradient(135deg,#F9CE34,#EE2A7B,#6228D7)'],
@@ -369,7 +377,9 @@ const fdb = getFirestore(app);
     }
     return `<div class="ring"><svg viewBox="0 0 52 52" aria-hidden="true">${out}</svg><b>${s}/4</b></div>`;
   }
+  const isApp = p => p.status === 'approved';
   const stage = (p) => {
+    if (isApp(p)) return ['st-app', '✓ Satışa onaylandı'];
     const s = score(p), sup = p.sup && p.sup.name;
     if (s === 4 && sup) return ['st-ok', 'Hazır'];
     if (s === 4) return ['st-ok', 'Kontrol tamam'];
@@ -385,11 +395,12 @@ const fdb = getFirestore(app);
     $('sFullBar').style.width = items.length ? (full / items.length * 100) + '%' : '0';
     $('sSup').textContent = items.filter(p => p.sup && p.sup.name).length;
     $('sCn').textContent = items.filter(p => p.china && p.china.length).length;
+    const nApp = items.filter(isApp).length;
+    $('nApp').textContent = nApp; $('nRev').textContent = items.length - nApp; $('nAll').textContent = items.length;
     if (!loaded) return;
     let list = items.filter(p => {
-      if (filter === 'open' && score(p) === 4) return false;
-      if (filter === 'full' && score(p) !== 4) return false;
-      if (filter === 'sup' && !(p.sup && p.sup.name)) return false;
+      if (filter === 'review' && isApp(p)) return false;
+      if (filter === 'approved' && !isApp(p)) return false;
       if (q) return ((p.name || '') + ' ' + (p.sup?.name || '')).toLocaleLowerCase('tr').includes(q);
       return true;
     });
@@ -400,10 +411,10 @@ const fdb = getFirestore(app);
       $('grid').innerHTML = `<div class="empty"><h2>Pano boş</h2><p>Instagram veya TikTok’ta bulduğunuz ilk ürünü ekleyerek başlayın.</p><button class="btn btn-main" type="button" data-act="add">+ İlk ürünü ekle</button></div>`;
       return;
     }
-    if (!list.length) { $('grid').innerHTML = `<div class="empty"><h2>Sonuç yok</h2><p>Aramayı veya filtreyi değiştirin.</p></div>`; return; }
+    if (!list.length) { $('grid').innerHTML = filter === 'approved' && !$('q').value ? `<div class="empty"><h2>Henüz onaylanan ürün yok</h2><p>İncelediğiniz bir ürünü kartındaki “Satışa onayla” butonuyla buraya taşıyın.</p></div>` : filter === 'review' && !$('q').value ? `<div class="empty"><h2>İncelenecek ürün kalmadı</h2><p>Yeni bir ürün ekleyin veya Onaylandı sekmesine bakın.</p></div>` : `<div class="empty"><h2>Sonuç yok</h2><p>Aramayı değiştirin.</p></div>`; return; }
     $('grid').innerHTML = list.map((p, i) => {
       const s = score(p), u = imgUrl(p.img), [sc, st] = stage(p);
-      const links = [...(p.social || []), ...(p.china || []), ...(p.ref || [])].filter(safe);
+      const links = [...(p.social || []), ...(p.china || []), ...(p.local || []), ...(p.ref || [])].filter(safe);
       const shown = links.slice(0, 5), more = links.length - shown.length;
       const hasSup = p.sup && p.sup.name;
       return `<div class="card" role="button" tabindex="0" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i, 12) * 30}ms">
@@ -412,7 +423,8 @@ const fdb = getFirestore(app);
           <h3>${esc(p.name || 'İsimsiz ürün')}</h3>
           ${links.length ? `<div class="tags">${shown.map(l => { const pl = plat(l); return `<a class="tag" href="${esc(l)}" target="_blank" rel="noopener" data-stop>${icoHTML(pl)}${esc(pl.name)}</a>`; }).join('')}${more > 0 ? `<span class="tag" style="padding-left:9px">+${more}</span>` : ''}</div>` : ''}
           <div class="supl ${hasSup ? 'on' : ''}"><i></i>${hasSup ? 'Tedarikçi: ' + esc(p.sup.name) : 'Tedarikçi henüz yok'}</div>
-          <div class="prices"><div><small>Alış</small><b>${esc(fmt(p.sup?.buy, p.sup?.cur || 'USD'))}</b></div><div class="sell"><small>Satış</small><b>${esc(fmt(p.sup?.sell, 'TRY'))}</b></div></div>
+          <div class="prices"><div><small>Alış</small><b>${esc(fmt(p.sup?.buy, p.sup?.cur || 'USD'))}</b></div><div class="sell"><small>Satış</small><b>${esc(fmt(p.sup?.sell, p.sup?.cur || 'USD'))}</b></div></div>
+          ${canWrite ? (isApp(p) ? `<button type="button" class="act act-back" data-st="review" data-sid="${esc(p.id)}">↩ İncelemeye geri al</button>` : `<button type="button" class="act act-ok" data-st="approved" data-sid="${esc(p.id)}">✓ Satışa onayla</button>`) : ''}
         </div></div>`;
     }).join('');
   }
@@ -453,9 +465,10 @@ const fdb = getFirestore(app);
   function chkCount() { $('chkCount').textContent = CHK.filter((k, i) => $('c' + (i + 1)).checked).length + '/4'; }
   function diff() {
     const b = parseFloat($('fBuy').value), s = parseFloat($('fSell').value), c = $('fCur').value;
-    if (c === 'TRY' && !isNaN(b) && !isNaN(s) && b > 0) {
+    $('sellCur').textContent = $('buyCur').textContent = '(' + c + ')';
+    if (!isNaN(b) && !isNaN(s) && b > 0 && s > 0) {
       const d = s - b;
-      $('diff').innerHTML = `Alış–satış farkı: <b>${esc(fmt(d, 'TRY'))}</b> (${Math.round(d / s * 100)}%) · kargo ve reklam hariç`;
+      $('diff').innerHTML = `Alış–satış farkı: <b>${esc(fmt(d, c))}</b> (${Math.round(d / s * 100)}%) · kargo ve reklam hariç`;
     } else $('diff').textContent = '';
   }
   function open(p) {
@@ -506,6 +519,14 @@ const fdb = getFirestore(app);
       dl.disabled = true;
       const pd = items.find(x => x.id === dl.dataset.del);
       deleteDoc(doc(fdb, 'products', dl.dataset.del)).then(() => { if (pd && pd.img) deleteDoc(doc(fdb, 'images', pd.img)).catch(() => {}); }).catch(() => { dl.disabled = false; note('Silinemedi. Tekrar deneyin.'); });
+      return;
+    }
+    const sb = e.target.closest('[data-st]');
+    if (sb) {
+      e.stopPropagation(); sb.disabled = true;
+      const ap = sb.dataset.st === 'approved';
+      updateDoc(doc(fdb, 'products', sb.dataset.sid), { status: ap ? 'approved' : 'review', approvedAt: ap ? new Date().toISOString() : null })
+        .catch(() => { sb.disabled = false; note('Durum değiştirilemedi. Tekrar deneyin.'); });
       return;
     }
     if (e.target.closest('[data-stop]')) return;
@@ -583,7 +604,8 @@ const fdb = getFirestore(app);
     const data = {
       name, img: img || null,
       chk: Object.fromEntries(CHK.map((k, i) => [k, $('c' + (i + 1)).checked])),
-      social: readRows('social'), china: readRows('china'), ref: readRows('ref'),
+      social: readRows('social'), china: readRows('china'), local: readRows('local'), ref: readRows('ref'),
+      status: editing?.status || 'review', approvedAt: editing?.approvedAt || null,
       sup: { name: $('fSup').value.trim(), buy: num($('fBuy').value), cur: $('fCur').value, sell: num($('fSell').value) },
       updated: now, created: editing?.created || now
     };
